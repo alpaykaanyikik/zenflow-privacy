@@ -36,7 +36,7 @@
   <header>
     <div class="logo">🌿</div>
     <h1>ZenFlow — Privacy Policy</h1>
-    <div class="updated">Last updated / Son güncelleme: 2026-09-25</div>
+    <div class="updated">Last updated / Son güncelleme: 2026-10-19</div>
     <nav class="lang-nav">
       <a href="#en">English</a>
       <a href="#tr">Türkçe</a>
@@ -51,7 +51,8 @@
     <h3>1. Introduction</h3>
     <p>ZenFlow ("we", "our", "the app") is a privacy-first journaling application. ZenFlow has
     no user accounts, no profiles and no servers of its own. This page describes exactly what
-    the app stores, what it never stores, and the few requests that leave your device.</p>
+    the app stores, what it never stores, and the few requests that leave your device. It covers
+    the ZenFlow apps for iOS and Android; where the two differ, the difference is stated.</p>
 
     <h3>2. Data We Collect</h3>
     <p>ZenFlow collects <strong>no data</strong>. We operate no servers and receive nothing from
@@ -63,7 +64,7 @@
       <tr><td>Journal text entries</td><td>Local device (Isar DB)</td><td>Never</td></tr>
       <tr><td>Voice recordings</td><td>Local device filesystem</td><td>Never</td></tr>
       <tr><td>Voice transcripts</td><td>Produced on device, saved with the entry</td><td>Never</td></tr>
-      <tr><td>Heart rate, HRV, sleep, blood oxygen, respiratory rate, body temperature</td>
+      <tr><td>Heart rate, HRV, sleep (iOS and Android); blood oxygen, respiratory rate, body temperature (iOS only)</td>
           <td>Local device (Isar DB)</td><td>Never</td></tr>
       <tr><td>Approximate location &amp; place name</td><td>Local device (Isar DB)</td><td>Never¹</td></tr>
       <tr><td>Settings, theme, language, purchase status</td><td>Local device (app preferences)</td><td>Never</td></tr>
@@ -71,13 +72,22 @@
     <p style="font-size:.85rem;color:var(--muted)">
       ¹ Your coordinates are never sent to us. They are rounded on your device and passed to your
       operating system's own geocoding service to obtain a place name — see section 3.</p>
+    <p>On Google Play's <em>Data safety</em> form we nevertheless list one item,
+    <strong>Approximate location</strong>, as collected: optional, processed ephemerally, never
+    shared, and used only for app functionality. We list it to be conservative, because on Android
+    the place-name lookup in section 3 sends a rounded coordinate from your device to Google's
+    geocoding service. ZenFlow itself never receives that coordinate, and no other data type is
+    listed.</p>
 
     <h3>3. What Leaves Your Device</h3>
-    <p>Only three things ever leave your device, and none of them reach us:</p>
+    <p>Only three kinds of request ever leave your device, and none of them reach us:</p>
     <table>
       <tr><th>Request</th><th>Goes To</th><th>Contains</th></tr>
-      <tr><td>Place-name lookup</td><td>Your OS geocoding service (Apple on iOS, Google on Android)</td>
-          <td>A coordinate rounded to two decimal places (~1 km), with no identifier attached</td></tr>
+      <tr><td>Place-name lookup</td><td>Your OS geocoding service: Apple on iOS; on Android the system
+          Geocoder, which on most phones is provided by Google Play services and answered by Google's
+          servers</td>
+          <td>A coordinate rounded to two decimal places (~1 km). ZenFlow attaches no identifier; the
+          lookup is handled under Apple's or Google's own privacy policy</td></tr>
       <tr><td>Purchases &amp; restores</td><td>Apple App Store / Google Play</td>
           <td>Handled entirely by the store under its own privacy policy</td></tr>
       <tr><td>Legal page links</td><td>This website, in your browser</td>
@@ -88,34 +98,64 @@
     your device, and never attaches a name, device ID or any other identifier to the request.
     Deny location access and the request never happens at all.</p>
     <p>Beyond these, ZenFlow makes no network requests of its own. There is no analytics, no advertising,
-    no crash reporting, no cloud backup, and no content or font downloaded at runtime.</p>
+    no crash reporting, no cloud backup, and no content or font downloaded at runtime. ZenFlow has no
+    weather feature: your location is not sent to any weather service or other third party.</p>
+    <p><strong>Device backups and moving to a new phone.</strong> On Android, ZenFlow excludes all
+    of its data from Google's cloud backup and from device-to-device transfer when you set up a
+    new phone. On iOS, the journal database and voice recordings are excluded from iCloud and
+    computer (Finder) backups; small app settings such as theme, language and what you have
+    unlocked may still be included in your iOS device backup. Your journal therefore never leaves
+    your device through a backup — and it also cannot be restored from one (see section 10).</p>
 
     <h3>4. Health Data</h3>
-    <p>With your explicit permission, ZenFlow <strong>reads</strong> heart rate, heart rate
-    variability, sleep, blood oxygen, respiratory rate and body temperature from Apple HealthKit
-    (iOS) or Health Connect (Android) to colour your Aura sphere and add context to entries.</p>
+    <p>With your explicit permission, ZenFlow <strong>reads</strong> health data to colour your
+    Aura sphere and add context to your entries:</p>
+    <ul>
+      <li><strong>Android (Health Connect):</strong> heart rate, heart rate variability and sleep
+      only. ZenFlow does not request any other Health Connect data type.</li>
+      <li><strong>iOS (Apple HealthKit):</strong> heart rate, heart rate variability, sleep, blood
+      oxygen, respiratory rate and body temperature.</li>
+    </ul>
+    <p>Heart rate colours the Aura sphere and, while the app is open, can suggest a breathing
+    exercise when it rises well above your usual level. These readings are attached as context to
+    the journal entries you write and appear in your history and weekly report.</p>
     <p>Access is <strong>read-only</strong>: the app never writes anything back to Health, and it
-    does not request write permission. Readings are stored only in the local database on your
-    device. They are never transmitted to us, never shared with advertisers or analytics
-    platforms, and are used for nothing but your own journal context. Declining health access
-    leaves the rest of the app fully usable.</p>
+    does not request write permission. Health data is read only while you are using the app, never
+    in the background. Readings are stored only in the local database on your device. They are
+    never transmitted to us, never shared with advertisers or analytics platforms, never sold, never
+    used for credit or insurance decisions, and are used for nothing but your own journal context.
+    You can withdraw access at any time (Android: Health Connect › App permissions › ZenFlow;
+    iOS: Settings › Health › Data Access &amp; Devices › ZenFlow). Declining health access leaves the
+    rest of the app fully usable.</p>
+    <p>Use of information received from Health Connect adheres to the Health Connect Permissions
+    policy, including the Limited Use requirements.</p>
 
     <h3>5. Voice Notes &amp; Transcription</h3>
     <p>Voice notes are recorded into the app's own storage on your device. Transcription runs
-    <strong>on the device</strong>; ZenFlow explicitly requires on-device recognition, so your
-    audio is not sent to Apple's or Google's speech servers. If a device does not have the
-    on-device language pack installed, voice input is disabled and you are told why — the app
-    does not quietly fall back to server-based recognition. Deleting an entry deletes its
-    recording.</p>
+    <strong>on the device</strong>, and ZenFlow never uses server-based speech recognition, so your
+    audio is not sent to Apple's or Google's speech servers:</p>
+    <ul>
+      <li><strong>iOS:</strong> ZenFlow requires Apple's on-device recognition. If your language is
+      not available on the device, transcription does not start.</li>
+      <li><strong>Android:</strong> ZenFlow uses only the phone's built-in on-device speech
+      recognizer — a system component (on many phones, Google's speech services) that processes
+      speech on the phone; the system may download a language pack for it. Before listening,
+      ZenFlow checks that this on-device recognizer exists. If it does not — some phones, and
+      Android versions before 12, have none — transcription is turned off and you are told why.
+      ZenFlow does not fall back to online recognition.</li>
+    </ul>
+    <p>Without transcription you can still record a voice note, which stays on your device.
+    Deleting an entry deletes its recording.</p>
 
     <h3>6. Permissions</h3>
     <table>
       <tr><th>Permission</th><th>Purpose</th></tr>
       <tr><td>Microphone</td><td>Recording voice notes (stored on your device)</td></tr>
-      <tr><td>Speech recognition</td><td>On-device transcription of those recordings</td></tr>
+      <tr><td>Speech recognition (iOS)</td><td>On-device transcription of those recordings</td></tr>
       <tr><td>Location (approximate)</td><td>Optional place name for an entry; coordinate rounded to ~1 km</td></tr>
       <tr><td>Health / HealthKit / Health Connect</td><td>Read-only access to the metrics listed in section 4</td></tr>
-      <tr><td>Notifications</td><td>Weekly wellness summary and heart-rate alerts, scheduled locally</td></tr>
+      <tr><td>Notifications</td><td>Weekly report reminder and, only while the app is open, a breathing
+          suggestion when your heart rate rises well above your usual level; created on the device</td></tr>
       <tr><td>Internet</td><td>Place-name lookup, store purchases and opening these legal pages only</td></tr>
     </table>
     <p>Every permission is optional. Journaling works fully without any of them.</p>
@@ -143,8 +183,10 @@
     <h3>10. Data Deletion</h3>
     <p>ZenFlow creates no account, so there is nothing for us to delete and nothing to request
     from us. You can permanently remove your data by deleting entries within the app — which
-    also deletes their recordings — or by uninstalling the app, which removes its database and
-    files from your device.</p>
+    also deletes their recordings and any place name or health readings stored with them — or by
+    uninstalling the app, which removes its database and files from your device. Because the
+    journal is excluded from device backups (section 3), deleted data cannot be restored. Your
+    original records in Health Connect or Apple Health stay there and are managed there.</p>
 
     <h3>11. Changes &amp; Contact</h3>
     <p>We will notify users via an in-app notice when this policy changes materially.
@@ -163,7 +205,8 @@
     <p>ZenFlow ("biz", "uygulama"), gizliliği ön planda tutan bir günlük uygulamasıdır.
     ZenFlow'da kullanıcı hesabı, profil ve bize ait hiçbir sunucu yoktur. Bu sayfa uygulamanın
     neyi sakladığını, neyi asla saklamadığını ve cihazınızdan çıkan birkaç isteği tam olarak
-    anlatır.</p>
+    anlatır. ZenFlow'un iOS ve Android uygulamalarını kapsar; ikisinin farklı olduğu yerde fark
+    belirtilir.</p>
 
     <h3>2. Topladığımız Veriler</h3>
     <p>ZenFlow <strong>hiçbir veri toplamaz</strong>. Hiçbir sunucu işletmiyoruz ve uygulamadan
@@ -176,7 +219,7 @@
       <tr><td>Günlük metin girişleri</td><td>Yerel cihaz (Isar DB)</td><td>Asla</td></tr>
       <tr><td>Ses kayıtları</td><td>Yerel cihaz dosya sistemi</td><td>Asla</td></tr>
       <tr><td>Ses çözümleri (metne dökme)</td><td>Cihazda üretilir, kayıtla birlikte saklanır</td><td>Asla</td></tr>
-      <tr><td>Kalp atış hızı, HRV, uyku, kandaki oksijen, solunum hızı, vücut sıcaklığı</td>
+      <tr><td>Kalp atış hızı, HRV, uyku (iOS ve Android); kandaki oksijen, solunum hızı, vücut sıcaklığı (yalnızca iOS)</td>
           <td>Yerel cihaz (Isar DB)</td><td>Asla</td></tr>
       <tr><td>Yaklaşık konum &amp; yer adı</td><td>Yerel cihaz (Isar DB)</td><td>Asla¹</td></tr>
       <tr><td>Ayarlar, tema, dil, satın alma durumu</td><td>Yerel cihaz (uygulama tercihleri)</td><td>Asla</td></tr>
@@ -184,13 +227,22 @@
     <p style="font-size:.85rem;color:var(--muted)">
       ¹ Koordinatlarınız bize hiçbir zaman gönderilmez. Cihazınızda yuvarlanır ve yer adını almak
       için işletim sisteminizin kendi coğrafi kodlama servisine iletilir — bkz. bölüm 3.</p>
+    <p>Buna rağmen Google Play'deki <em>Veri güvenliği</em> formunda tek bir öğeyi,
+    <strong>Yaklaşık konum</strong>'u, toplanan veri olarak beyan ediyoruz: isteğe bağlı, geçici
+    olarak işlenir, hiç kimseyle paylaşılmaz ve yalnızca uygulama işlevselliği için kullanılır. Bunu
+    temkinli olmak için yapıyoruz; çünkü Android'de bölüm 3'teki yer adı sorgusu, yuvarlanmış bir
+    koordinatı cihazınızdan Google'ın coğrafi kodlama servisine gönderir. ZenFlow bu koordinatı
+    hiçbir zaman almaz ve başka hiçbir veri türü beyan edilmez.</p>
 
     <h3>3. Cihazınızdan Çıkanlar</h3>
-    <p>Cihazınızdan yalnızca üç şey çıkar ve hiçbiri bize ulaşmaz:</p>
+    <p>Cihazınızdan yalnızca üç tür istek çıkar ve hiçbiri bize ulaşmaz:</p>
     <table>
       <tr><th>İstek</th><th>Nereye Gider</th><th>İçeriği</th></tr>
-      <tr><td>Yer adı sorgusu</td><td>İşletim sisteminizin coğrafi kodlama servisi (iOS'ta Apple, Android'de Google)</td>
-          <td>İki ondalığa yuvarlanmış (~1 km) bir koordinat; hiçbir tanımlayıcı eklenmez</td></tr>
+      <tr><td>Yer adı sorgusu</td><td>İşletim sisteminizin coğrafi kodlama servisi: iOS'ta Apple;
+          Android'de sistemin Geocoder'ı — çoğu telefonda Google Play hizmetleri tarafından sağlanır ve
+          Google'ın sunucuları yanıtlar</td>
+          <td>İki ondalığa yuvarlanmış (~1 km) bir koordinat. ZenFlow hiçbir tanımlayıcı eklemez; sorgu
+          Apple'ın veya Google'ın kendi gizlilik politikası kapsamında yürütülür</td></tr>
       <tr><td>Satın alma ve geri yükleme</td><td>Apple App Store / Google Play</td>
           <td>Tamamen mağaza tarafından, kendi gizlilik politikası kapsamında yürütülür</td></tr>
       <tr><td>Yasal sayfa bağlantıları</td><td>Tarayıcınızda bu web sitesi</td>
@@ -201,34 +253,65 @@
     isteğe isim, cihaz kimliği veya başka hiçbir tanımlayıcı eklemez. Konum iznini vermezseniz bu
     istek hiç oluşmaz.</p>
     <p>Bunların dışında ZenFlow kendi adına hiçbir ağ isteği yapmaz. Analitik, reklam, çökme raporlaması,
-    bulut yedekleme yoktur; çalışma anında indirilen içerik veya yazı tipi de yoktur.</p>
+    bulut yedekleme yoktur; çalışma anında indirilen içerik veya yazı tipi de yoktur. ZenFlow'da hava
+    durumu özelliği yoktur: konumunuz hiçbir hava durumu servisine veya başka bir üçüncü tarafa
+    gönderilmez.</p>
+    <p><strong>Cihaz yedekleri ve yeni telefona geçiş.</strong> Android'de ZenFlow tüm verilerini
+    Google'ın bulut yedeğinin ve yeni telefon kurulurken yapılan cihazdan cihaza aktarımın dışında
+    tutar. iOS'ta günlük veritabanı ve ses kayıtları iCloud ve bilgisayar (Finder) yedeklerinin
+    dışında tutulur; tema, dil ve açtığınız özellikler gibi küçük uygulama ayarları iOS cihaz
+    yedeğinize yine de dahil olabilir. Bu yüzden günlüğünüz bir yedek yoluyla cihazınızdan hiçbir
+    zaman çıkmaz — ama bir yedekten geri de yüklenemez (bkz. bölüm 10).</p>
 
     <h3>4. Sağlık Verileri</h3>
     <p>Açık izninizle ZenFlow, Aura küresini renklendirmek ve kayıtlarınıza bağlam eklemek için
-    Apple HealthKit (iOS) veya Health Connect (Android) üzerinden kalp atış hızı, kalp hızı
-    değişkenliği, uyku, kandaki oksijen, solunum hızı ve vücut sıcaklığını <strong>okur</strong>.</p>
+    sağlık verilerini <strong>okur</strong>:</p>
+    <ul>
+      <li><strong>Android (Health Connect):</strong> yalnızca kalp atış hızı, kalp hızı
+      değişkenliği ve uyku. ZenFlow başka hiçbir Health Connect veri türü istemez.</li>
+      <li><strong>iOS (Apple HealthKit):</strong> kalp atış hızı, kalp hızı değişkenliği, uyku,
+      kandaki oksijen, solunum hızı ve vücut sıcaklığı.</li>
+    </ul>
+    <p>Kalp atış hızı Aura küresini renklendirir ve uygulama açıkken nabzınız olağan seviyenizin
+    belirgin biçimde üstüne çıkarsa bir nefes egzersizi önerebilir. Bu ölçümler yazdığınız günlük
+    kayıtlarına bağlam olarak eklenir; geçmişinizde ve haftalık raporunuzda görünür.</p>
     <p>Erişim <strong>yalnızca okumadır</strong>: uygulama Sağlık'a hiçbir şey geri yazmaz ve
-    yazma izni istemez. Ölçümler yalnızca cihazınızdaki yerel veritabanında saklanır. Bize
-    iletilmez, reklamcılarla veya analitik platformlarla paylaşılmaz ve kendi günlük bağlamınız
-    dışında hiçbir şey için kullanılmaz. Sağlık erişimini reddetseniz de uygulamanın geri kalanı
-    eksiksiz çalışır.</p>
+    yazma izni istemez. Sağlık verisi yalnızca uygulamayı kullanırken okunur, arka planda asla
+    okunmaz. Ölçümler yalnızca cihazınızdaki yerel veritabanında saklanır. Bize iletilmez,
+    reklamcılarla veya analitik platformlarla paylaşılmaz, satılmaz, kredi ya da sigorta
+    kararlarında kullanılmaz ve kendi günlük bağlamınız dışında hiçbir şey için kullanılmaz.
+    Erişimi istediğiniz zaman geri alabilirsiniz (Android: Health Connect › Uygulama izinleri ›
+    ZenFlow; iOS: Ayarlar › Sağlık › Veri Erişimi ve Aygıtlar › ZenFlow). Sağlık erişimini
+    reddetseniz de uygulamanın geri kalanı eksiksiz çalışır.</p>
+    <p>Health Connect'ten alınan bilgilerin kullanımı, Sınırlı Kullanım (Limited Use) şartları
+    dahil Health Connect İzinleri politikasına uygundur.</p>
 
     <h3>5. Sesli Notlar &amp; Metne Dökme</h3>
     <p>Sesli notlar cihazınızdaki uygulama deposuna kaydedilir. Metne dökme işlemi
-    <strong>cihaz üzerinde</strong> çalışır; ZenFlow cihaz içi tanımayı açıkça zorunlu kılar, bu
-    yüzden sesiniz Apple'ın veya Google'ın konuşma sunucularına gönderilmez. Cihazda o dilin
-    cihaz içi paketi yüklü değilse sesli giriş devre dışı bırakılır ve nedeni size söylenir —
-    uygulama sessizce sunucu tabanlı tanımaya düşmez. Bir kaydı sildiğinizde ses dosyası da
-    silinir.</p>
+    <strong>cihaz üzerinde</strong> çalışır ve ZenFlow sunucu tabanlı konuşma tanımayı hiçbir zaman
+    kullanmaz; bu yüzden sesiniz Apple'ın veya Google'ın konuşma sunucularına gönderilmez:</p>
+    <ul>
+      <li><strong>iOS:</strong> ZenFlow, Apple'ın cihaz içi tanımasını zorunlu kılar. Diliniz cihazda
+      yoksa metne dökme başlamaz.</li>
+      <li><strong>Android:</strong> ZenFlow yalnızca telefonun yerleşik cihaz içi konuşma tanıyıcısını
+      kullanır — konuşmayı telefonda işleyen bir sistem bileşeni (birçok telefonda Google'ın konuşma
+      hizmetleri); sistem bunun için bir dil paketi indirebilir. ZenFlow dinlemeye başlamadan önce
+      bu cihaz içi tanıyıcının olup olmadığını kontrol eder. Yoksa — bazı telefonlarda ve Android 12
+      öncesi sürümlerde yoktur — metne dökme kapatılır ve nedeni size söylenir. ZenFlow çevrimiçi
+      tanımaya geçmez.</li>
+    </ul>
+    <p>Metne dökme olmadan da sesli not kaydedebilirsiniz; kayıt cihazınızda kalır. Bir kaydı
+    sildiğinizde ses dosyası da silinir.</p>
 
     <h3>6. İzinler</h3>
     <table>
       <tr><th>İzin</th><th>Amaç</th></tr>
       <tr><td>Mikrofon</td><td>Sesli not kaydı (cihazınızda saklanır)</td></tr>
-      <tr><td>Konuşma tanıma</td><td>Bu kayıtların cihaz üzerinde metne dökülmesi</td></tr>
+      <tr><td>Konuşma tanıma (iOS)</td><td>Bu kayıtların cihaz üzerinde metne dökülmesi</td></tr>
       <tr><td>Konum (yaklaşık)</td><td>Kayda isteğe bağlı yer adı; koordinat ~1 km'ye yuvarlanır</td></tr>
       <tr><td>Sağlık / HealthKit / Health Connect</td><td>Bölüm 4'teki ölçümlere yalnızca okuma erişimi</td></tr>
-      <tr><td>Bildirimler</td><td>Haftalık iyilik özeti ve kalp hızı uyarıları; cihazda planlanır</td></tr>
+      <tr><td>Bildirimler</td><td>Haftalık rapor hatırlatması ve, yalnızca uygulama açıkken, nabzınız
+          olağan seviyenizin belirgin biçimde üstüne çıkınca bir nefes önerisi; cihazda oluşturulur</td></tr>
       <tr><td>İnternet</td><td>Yalnızca yer adı sorgusu, mağaza satın alımları ve bu yasal sayfaların açılması</td></tr>
     </table>
     <p>Tüm izinler isteğe bağlıdır. Günlük tutmak hiçbiri olmadan da eksiksiz çalışır.</p>
@@ -255,9 +338,11 @@
 
     <h3>10. Veri Silme</h3>
     <p>ZenFlow hesap oluşturmaz; dolayısıyla bizde silinecek bir şey ve bizden talep edeceğiniz
-    bir şey yoktur. Verilerinizi, uygulama içinde kayıtları silerek — ki bu ses kayıtlarını da
-    siler — veya uygulamayı kaldırarak kalıcı olarak yok edebilirsiniz; kaldırma işlemi
-    veritabanını ve dosyaları cihazınızdan siler.</p>
+    bir şey yoktur. Verilerinizi, uygulama içinde kayıtları silerek — ki bu, ses kayıtlarını ve
+    kayıtla birlikte saklanan yer adını ve sağlık ölçümlerini de siler — veya uygulamayı kaldırarak
+    kalıcı olarak yok edebilirsiniz; kaldırma işlemi veritabanını ve dosyaları cihazınızdan siler.
+    Günlük cihaz yedeklerinin dışında tutulduğu için (bölüm 3) silinen veriler geri yüklenemez.
+    Health Connect veya Apple Sağlık'taki asıl kayıtlarınız orada kalır ve orada yönetilir.</p>
 
     <h3>11. Değişiklikler &amp; İletişim</h3>
     <p>Bu politikada önemli bir değişiklik olduğunda kullanıcıları uygulama içi bildirimle
